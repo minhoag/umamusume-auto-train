@@ -12,6 +12,11 @@ export type Skill = {
   skill_list: string[];
 };
 
+export type Character = {
+  selected_character: string | null;
+  selected_value: string;
+};
+
 export type Config = {
   priority_stat: string[];
   priority_weights: number[];
@@ -35,4 +40,5 @@ export type Config = {
   };
   stat_caps: Stat;
   skill: Skill;
+  character: Character;
 };
