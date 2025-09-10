@@ -21,6 +21,7 @@ import IsPositionSelectionEnabled from "./components/race/IsPositionSelectionEna
 import PreferredPosition from "./components/race/PreferredPosition";
 import IsPositionByRace from "./components/race/IsPositionByRace";
 import PositionByRace from "./components/race/PositionByRace";
+import CharacterList from "./components/character/CharacterList";
 
 function App() {
   const defaultConfig = rawConfig as Config;
@@ -56,8 +57,10 @@ function App() {
     positions_by_race,
     stat_caps,
     skill,
+    character,
   } = config;
   const { is_auto_buy_skill, skill_pts_check, skill_list } = skill;
+  const { selected_character } = character;
 
   const updateConfig = <K extends keyof typeof config>(key: K, value: (typeof config)[K]) => {
     setConfig((prev) => ({ ...prev, [key]: value }));
@@ -81,6 +84,9 @@ function App() {
           {/* TRAINING */}
           <div className="flex flex-col mt-2 gap-2">
             <p className="text-2xl font-semibold">Training</p>
+            <div className="flex gap-2 m-4">
+              <CharacterList selectedCharacter={selected_character} selectCharacter={(val) => updateConfig("character", { ...character, selected_character: val })} clearFocusTraining={() => updateConfig("character", { ...character, selected_character: null })} />
+            </div>
             <div className="flex divide-x-2">
               {/* PRIORITY STAT */}
               <PriorityStat priorityStat={priority_stat} setPriorityStat={(val) => updateConfig("priority_stat", val)} />
