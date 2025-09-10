@@ -19,6 +19,7 @@ MAX_FAILURE = None
 STAT_CAPS = None
 SKILL_LIST = None
 CANCEL_CONSECUTIVE_RACE = None
+SELECTED_CHARACTER = None
 
 def load_config():
   with open("config.json", "r", encoding="utf-8") as file:
@@ -28,7 +29,7 @@ def reload_config():
   global PRIORITY_STAT, PRIORITY_WEIGHT, MINIMUM_MOOD, MINIMUM_MOOD_JUNIOR_YEAR, MAX_FAILURE
   global PRIORITIZE_G1_RACE, CANCEL_CONSECUTIVE_RACE, STAT_CAPS, IS_AUTO_BUY_SKILL, SKILL_PTS_CHECK, SKILL_LIST
   global PRIORITY_EFFECTS_LIST, SKIP_TRAINING_ENERGY, NEVER_REST_ENERGY, SKIP_INFIRMARY_UNLESS_MISSING_ENERGY, PREFERRED_POSITION
-  global ENABLE_POSITIONS_BY_RACE, POSITIONS_BY_RACE, POSITION_SELECTION_ENABLED
+  global ENABLE_POSITIONS_BY_RACE, POSITIONS_BY_RACE, POSITION_SELECTION_ENABLED, SELECTED_CHARACTER
   config = load_config()
 
   PRIORITY_STAT = config["priority_stat"]
@@ -50,6 +51,7 @@ def reload_config():
   ENABLE_POSITIONS_BY_RACE = config["enable_positions_by_race"]
   POSITIONS_BY_RACE = config["positions_by_race"]
   POSITION_SELECTION_ENABLED = config["position_selection_enabled"]
+  SELECTED_CHARACTER = config["character"]["selected_character"]
 
 # Get Stat
 def stat_state():

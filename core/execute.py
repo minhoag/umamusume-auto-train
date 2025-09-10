@@ -13,6 +13,7 @@ from utils.constants import MOOD_LIST, SCREEN_BOTTOM_REGION, SCREEN_MIDDLE_REGIO
 from core.recognizer import is_btn_active, match_template, multi_match_templates
 from utils.scenario import ura
 from core.skill import buy_skill
+from core.character import select_character
 
 templates = {
   "event": "assets/icons/event_choice_1.png",
@@ -443,4 +444,32 @@ def career_lobby():
       do_train(best_training)
     else:
       do_rest(energy_level)
+    time.sleep(1)
+
+def character_selection_lobby():
+  while state.is_bot_running:
+    if state.SELECTED_CHARACTER:
+      print("[INFO] Character selection enabled, looking for character selection screen...")
+      character_selected = select_character()
+      if character_selected:
+        print("[INFO] Character selected, looking for next button...")
+        time.sleep(0.5)
+        next_buttons = [
+          "assets/buttons/next_btn.png",
+          "assets/buttons/next2_btn.png"
+        ]
+        next_clicked = False
+        for next_btn_path in next_buttons:
+          if click(img=next_btn_path, confidence=0.8, minSearch=3):
+            print(f"[INFO] Clicked next button: {next_btn_path}")
+            next_clicked = True
+            break
+        if not next_clicked:
+          print("[WARNING] Next button not found after character selection")
+          time.sleep(1)
+          if click(img="assets/buttons/next_btn.png", confidence=0.8, minSearch=5):
+            print("[INFO] Found and clicked next button on second attempt")
+          else:
+            print("[ERROR] Could not find next button - manual intervention may be required")
+
     time.sleep(1)
